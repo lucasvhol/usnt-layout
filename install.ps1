@@ -30,6 +30,28 @@ $LayoutId   = 'a0000409'
 $InputTip   = '0409:A0000409'
 $LayoutKey  = "HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\$LayoutId"
 $RepoDir    = $PSScriptRoot
+$RepoZipUrl = 'https://github.com/lucasvhol/usnt-layout/archive/refs/heads/main.zip'
+
+# Support running directly via: irm https://raw.githubusercontent.com/lucasvhol/usnt-layout/main/install.ps1 | iex
+if (-not $RepoDir -or -not (Test-Path -LiteralPath (Join-Path $RepoDir 'unload-us.ps1'))) {
+    $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("usnt-layout-" + [Guid]::NewGuid().ToString('N'))
+    $zipPath  = Join-Path $tempRoot 'usnt-layout.zip'
+    try {
+        New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
+        Write-Host 'Downloading usnt-layout from GitHub...' -ForegroundColor Cyan
+        Invoke-WebRequest -Uri $RepoZipUrl -OutFile $zipPath -UseBasicParsing
+        Expand-Archive -LiteralPath $zipPath -DestinationPath $tempRoot -Force
+        $extracted = Join-Path $tempRoot 'usnt-layout-main'
+        $forward = @{}
+        if ($SkipMsi)           { $forward.SkipMsi = $true }
+        if ($SkipSystemDefault) { $forward.SkipSystemDefault = $true }
+        & (Join-Path $extracted 'install.ps1') @forward
+        return
+    } finally {
+        Remove-Item -LiteralPath $tempRoot -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
 $MsiPath    = Join-Path $RepoDir 'USNT_amd64.msi'
 $UnloadSrc  = Join-Path $RepoDir 'unload-us.ps1'
 $InstallDir = Join-Path $env:LOCALAPPDATA 'usnt-layout'

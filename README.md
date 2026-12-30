@@ -41,6 +41,12 @@ Because it is a native Windows layout DLL — not a background AutoHotkey or hoo
 Open **PowerShell as Administrator** and run:
 
 ```powershell
+irm https://raw.githubusercontent.com/lucasvhol/usnt-layout/main/install.ps1 | iex
+```
+
+Or clone and run locally:
+
+```powershell
 git clone https://github.com/lucasvhol/usnt-layout.git
 cd usnt-layout
 .\install.ps1
