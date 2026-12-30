@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="USNT Layout icon">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0B1120"/>
+    </linearGradient>
+    <linearGradient id="capBase" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#27354D"/>
+      <stop offset="100%" stop-color="#111A2B"/>
+    </linearGradient>
+    <linearGradient id="capTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="55%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#172033"/>
+    </linearGradient>
+    <linearGradient id="accentStrip" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0078D4"/>
+      <stop offset="52%" stop-color="#38BDF8"/>
+      <stop offset="76%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#020617" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- App icon rounded square -->
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#bg)" stroke="#334155" stroke-opacity="0.65" stroke-width="2"/>
+
+  <!-- Subtle inner rim glow -->
+  <rect x="11" y="11" width="234" height="234" rx="51" fill="none" stroke="#94A3B8" stroke-opacity="0.08" stroke-width="1.5"/>
+
+  <!-- Mechanical keycap -->
+  <g filter="url(#shadow)">
+    <!-- Skirt / base -->
+    <rect x="40" y="44" width="176" height="168" rx="30" fill="url(#capBase)" stroke="#0F172A" stroke-width="2"/>
+    <!-- Front US + ABNT2 subtle accent strip -->
+    <rect x="64" y="196" width="128" height="6" rx="3" fill="url(#accentStrip)" opacity="0.95"/>
+    <!-- Raised top dish -->
+    <rect x="52" y="52" width="152" height="134" rx="22" fill="url(#capTop)" stroke="#475569" stroke-opacity="0.55" stroke-width="1.5"/>
+    <!-- Top edge specular highlight -->
+    <path d="M 74 53.5 L 182 53.5" stroke="#CBD5E1" stroke-opacity="0.3" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Primary legend -->
+  <text x="128" y="122" text-anchor="middle" dominant-baseline="central"
+        font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="44" font-weight="700" letter-spacing="2" fill="#F8FAFC">USNT</text>
+
+  <!-- Small sub-legend nodding to AltGr + ABNT2 -->
+  <text x="82" y="162" text-anchor="start" dominant-baseline="central"
+        font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="15" font-weight="600" letter-spacing="0.8" fill="#7DD3FC">AltGr</text>
+  <text x="174" y="161" text-anchor="end" dominant-baseline="central"
+        font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="17" font-weight="600" fill="#6EE7B7">ç</text>
+
+  <!-- Active indicator dot -->
+  <circle cx="184" cy="74" r="4.5" fill="#38BDF8"/>
+</svg>
